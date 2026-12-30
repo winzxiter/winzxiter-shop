@@ -1,0 +1,3 @@
+ "use client";
+import {useState} from "react";
+export default function ProviderTest(){const [result,setResult]=useState("");const [busy,setBusy]=useState(false);async function test(){setBusy(true);setResult("");try{const r=await fetch("/api/admin/provider/test");const j=await r.json();setResult(r.ok?JSON.stringify(j.balance):j.error||"Tes gagal");}catch{setResult("Tidak dapat menghubungi server.");}finally{setBusy(false)}}return <div><button className="btn secondary" onClick={test} disabled={busy}>{busy?"Mengecek…":"Tes koneksi Winzxiter"}</button>{result&&<pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere",color:"#a9c8ed"}}>{result}</pre>}</div>}
